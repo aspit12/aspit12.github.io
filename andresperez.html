@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMarket - Productos Ecológicos Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: #f8f9fa;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-header {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e7e34;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #28a745;
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: #1e7e34;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .products-header h2 {
+            font-size: 2.5rem;
+            color: #1e7e34;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .products-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: #1e7e34;
+            margin: 2rem 0 1.5rem;
+            font-weight: 600;
+            padding-left: 1rem;
+            border-left: 4px solid #28a745;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            text-align: center;
+            font-size: 5rem;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: #28a745;
+            font-weight: 700;
+        }
+
+        .product-unit {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            color: #1e7e34;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .contact-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            padding: 3rem;
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(30, 126, 52, 0.2);
+        }
+
+        .author-info {
+            margin-bottom: 2rem;
+        }
+
+        .author-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-title {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: #1e7e34;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e7e34;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .footer p {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .contact-header {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .product-image {
+                font-size: 3.5rem;
+                height: 140px;
+                padding: 1rem;
+            }
+
+            .contact-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span>🌱</span>
+                <span>EcoMarket</span>
+            </div>
+            <div class="contact-header">
+                <div>📱 +51 934 564 787</div>
+                <div>📍 Villa El Salvador, Perú</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Del Campo a Tu Mesa, Con Amor y Naturaleza</h1>
+            <p>Cosechamos cada mañana para que disfrutes lo más fresco. Porque tu salud y la de tu familia es nuestra prioridad.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Elegir EcoMarket?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h3>100% Orgánico</h3>
+                    <p>Productos cultivados sin pesticidas ni químicos dañinos para tu salud</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Frescura Garantizada</h3>
+                    <p>Cosechados diariamente para asegurar la máxima frescura y sabor</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Entrega Local</h3>
+                    <p>Servicio de entrega rápida en Villa El Salvador y alrededores</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <div class="products-header">
+                <h2>Nuestros Productos</h2>
+                <p>Selección cuidadosa de frutas y verduras de temporada</p>
+            </div>
+
+            <h3 class="category-title">🍎 Frutas Frescas</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🍎</div>
+                    <div class="product-info">
+                        <div class="product-name">Manzanas</div>
+                        <div class="product-description">Crujientes y dulces. Ricas en fibra y perfectas para tu dieta diaria.</div>
+                        <div class="product-price">S/ 8.00 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍌</div>
+                    <div class="product-info">
+                        <div class="product-name">Plátanos</div>
+                        <div class="product-description">Energía natural. Alto contenido de potasio para tu día activo.</div>
+                        <div class="product-price">S/ 3.00 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍊</div>
+                    <div class="product-info">
+                        <div class="product-name">Naranjas</div>
+                        <div class="product-description">Jugosas y llenas de vitamina C. Perfectas para jugos naturales.</div>
+                        <div class="product-price">S/ 4.00 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍇</div>
+                    <div class="product-info">
+                        <div class="product-name">Uvas</div>
+                        <div class="product-description">Dulces y sin semillas. Antioxidantes naturales para tu bienestar.</div>
+                        <div class="product-price">S/ 9.00 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍉</div>
+                    <div class="product-info">
+                        <div class="product-name">Sandía</div>
+                        <div class="product-description">Refrescante e hidratante. Ideal para los días calurosos de verano.</div>
+                        <div class="product-price">S/ 2.50 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥑</div>
+                    <div class="product-info">
+                        <div class="product-name">Paltas</div>
+                        <div class="product-description">Cremosas de Hass. Grasas saludables para tu corazón.</div>
+                        <div class="product-price">S/ 6.50 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">🥬 Verduras Frescas</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🥕</div>
+                    <div class="product-info">
+                        <div class="product-name">Zanahorias</div>
+                        <div class="product-description">Crujientes y dulces. Excelente fuente de betacaroteno para tu vista.</div>
+                        <div class="product-price">S/ 4.50 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥬</div>
+                    <div class="product-info">
+                        <div class="product-name">Lechugas</div>
+                        <div class="product-description">Hidropónicas y frescas. Crujientes para ensaladas perfectas.</div>
+                        <div class="product-price">S/ 2.50 <span class="product-unit">/ unidad</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍅</div>
+                    <div class="product-info">
+                        <div class="product-name">Tomates</div>
+                        <div class="product-description">Jugosos y maduros. Ricos en licopeno para tu salud cardiovascular.</div>
+                        <div class="product-price">S/ 5.00 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥦</div>
+                    <div class="product-info">
+                        <div class="product-name">Brócoli</div>
+                        <div class="product-description">Verde intenso y nutritivo. Superalimento lleno de vitaminas.</div>
+                        <div class="product-price">S/ 7.00 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌽</div>
+                    <div class="product-info">
+                        <div class="product-name">Choclo</div>
+                        <div class="product-description">Tierno y dulce. Perfecto para sopas y guisos tradicionales.</div>
+                        <div class="product-price">S/ 3.50 <span class="product-unit">/ unidad</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥒</div>
+                    <div class="product-info">
+                        <div class="product-name">Pepinos</div>
+                        <div class="product-description">Frescos y crujientes. Hidratantes y bajos en calorías.</div>
+                        <div class="product-price">S/ 3.00 <span class="product-unit">/ kg</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="contact-container">
+            <h2>Contáctanos</h2>
+            <p class="contact-subtitle">Estamos aquí para atenderte y responder todas tus consultas</p>
+            
+            <div class="contact-card">
+                <div class="author-info">
+                    <div class="author-name">Andrés Pérez</div>
+                    <div class="author-title">Propietario y Fundador</div>
+                </div>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>+51 934 564 787</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Villa El Salvador, Lima - Perú</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕐</span>
+                        <span>Lunes a Domingo: 7:00 AM - 8:00 PM</span>
+                    </div>
+                </div>
+                
+                <button class="cta-button" onclick="contactar()">Hacer Pedido Ahora</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>EcoMarket - Productos Ecológicos Premium</p>
+            <p style="margin-top: 0.5rem;">Villa El Salvador, Lima - Perú</p>
+        </div>
+    </footer>
+
+    <script>
+        function contactar() {
+            window.location.href = 'tel:+51934564787';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
